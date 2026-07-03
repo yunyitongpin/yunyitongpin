@@ -3,7 +3,7 @@
     <header class="page-header">
       <div class="page-header-inner">
         <div>
-          <h1>国际中文小游戏</h1>
+          <h1>国际中文汉字游戏</h1>
           <p>把汉字、拼音与字源知识变成轻松有趣的互动练习</p>
         </div>
         <div class="header-stats">
@@ -11,23 +11,35 @@
             <strong>{{ games.length }}</strong>
             <span>小游戏</span>
           </div>
+          <div v-for="group in gameGroups" :key="group.category">
+            <strong>{{ group.games.length }}</strong>
+            <span>{{ group.category }}</span>
+          </div>
         </div>
       </div>
     </header>
 
     <main class="main">
       <!-- 游戏选择页 -->
-      <section v-if="!activeGame" class="grid">
-        <button v-for="game in games" :key="game.id" class="game-card" @click="open(game)">
-          <span class="emoji" :style="{ background: game.color }">{{ game.emoji }}</span>
-          <h3>{{ game.title }}</h3>
-          <p class="subtitle">{{ game.titleEn }}</p>
-          <p class="desc">{{ game.description }}</p>
-          <p class="desc-en">{{ game.descriptionEn }}</p>
-          <div class="tags">
-            <span v-for="tag in game.tags" :key="tag">{{ tag }}</span>
+      <section v-if="!activeGame" class="category-list">
+        <section v-for="group in gameGroups" :key="group.category" class="category-section">
+          <div class="category-heading">
+            <h2>{{ group.category }}</h2>
+            <span>{{ group.games.length }} 个小游戏</span>
           </div>
-        </button>
+          <div class="grid">
+            <button v-for="game in group.games" :key="game.id" class="game-card" @click="open(game)">
+              <span class="emoji" :style="{ background: game.color }">{{ game.emoji }}</span>
+              <h3>{{ game.title }}</h3>
+              <p class="subtitle">{{ game.titleEn }}</p>
+              <p class="desc">{{ game.description }}</p>
+              <p class="desc-en">{{ game.descriptionEn }}</p>
+              <div class="tags">
+                <span v-for="tag in game.tags" :key="tag">{{ tag }}</span>
+              </div>
+            </button>
+          </div>
+        </section>
       </section>
 
       <!-- 游戏进行页 -->
@@ -49,7 +61,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { games } from '../data/games'
 import CharMatchGame from '../components/games/CharMatchGame.vue'
 import PinyinQuizGame from '../components/games/PinyinQuizGame.vue'
@@ -71,6 +83,14 @@ import WordScrambleGame from '../components/games/WordScrambleGame.vue'
 import TrueFalseGame from '../components/games/TrueFalseGame.vue'
 import FlashcardGame from '../components/games/FlashcardGame.vue'
 import OddOneOutGame from '../components/games/OddOneOutGame.vue'
+import TypoDetectGame from '../components/games/TypoDetectGame.vue'
+import WordBomberGame from '../components/games/WordBomberGame.vue'
+import WordRunGame from '../components/games/WordRunGame.vue'
+import PoisonPinyinGame from '../components/games/PoisonPinyinGame.vue'
+import FruitSliceWordGame from '../components/games/FruitSliceWordGame.vue'
+import WordSnakeGame from '../components/games/WordSnakeGame.vue'
+import CollocationMatchGame from '../components/games/CollocationMatchGame.vue'
+import RadicalCompanionGame from '../components/games/RadicalCompanionGame.vue'
 
 // 注册表：游戏元信息的 component 字段映射到实际组件。
 const gameComponents = {
@@ -94,9 +114,24 @@ const gameComponents = {
   TrueFalseGame,
   FlashcardGame,
   OddOneOutGame,
+  TypoDetectGame,
+  WordBomberGame,
+  WordRunGame,
+  PoisonPinyinGame,
+  FruitSliceWordGame,
+  WordSnakeGame,
+  CollocationMatchGame,
+  RadicalCompanionGame,
 }
 
 const activeGame = ref(null)
+const categoryOrder = ['生词认读', '汉字理解']
+const gameGroups = computed(() =>
+  categoryOrder.map((category) => ({
+    category,
+    games: games.filter((game) => game.category === category),
+  })),
+)
 
 function open(game) {
   activeGame.value = game
@@ -134,6 +169,13 @@ function close() {
   opacity: 0.9;
 }
 
+.header-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 .header-stats div {
   min-width: 88px;
   padding: 14px 18px;
@@ -156,6 +198,31 @@ function close() {
   max-width: 1180px;
   margin: 0 auto;
   padding: 30px 24px 50px;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.category-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.category-heading h2 {
+  margin: 0;
+  color: #174236;
+  font-size: 24px;
+}
+
+.category-heading span {
+  color: #6b7280;
+  font-size: 14px;
 }
 
 .grid {
@@ -291,6 +358,10 @@ function close() {
   .page-header-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .header-stats {
+    justify-content: flex-start;
   }
 }
 </style>
