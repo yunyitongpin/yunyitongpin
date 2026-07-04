@@ -6,14 +6,22 @@ const router = createRouter({
   routes: [
     {
       path: '/',
+      name: 'games',
+      // 首页直接展示小游戏列表。
+      component: () => import('../views/GamesView.vue'),
+    },
+    {
+      path: '/games',
+      redirect: '/',
+    },
+    {
+      path: '/videos',
       name: 'library',
       component: VideoLibraryView,
     },
     {
-      path: '/games',
-      name: 'games',
-      // 小游戏模块，按需懒加载，单独打包。
-      component: () => import('../views/GamesView.vue'),
+      path: '/:pathMatch(.*)*',
+      redirect: '/',
     },
   ],
 })

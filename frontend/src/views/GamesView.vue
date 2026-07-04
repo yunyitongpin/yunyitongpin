@@ -62,7 +62,11 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { games } from '../data/games'
+import { docxGameIds, games } from '../data/games'
+import OriginQuizGame from '../components/games/OriginQuizGame.vue'
+import ComponentsQuizGame from '../components/games/ComponentsQuizGame.vue'
+import PinyinInputGame from '../components/games/PinyinInputGame.vue'
+import MemorySequenceGame from '../components/games/MemorySequenceGame.vue'
 import CharMatchGame from '../components/games/CharMatchGame.vue'
 import PinyinQuizGame from '../components/games/PinyinQuizGame.vue'
 import CharGuessGame from '../components/games/CharGuessGame.vue'
@@ -73,10 +77,10 @@ import StructureQuizGame from '../components/games/StructureQuizGame.vue'
 import HskQuizGame from '../components/games/HskQuizGame.vue'
 import ReversePinyinGame from '../components/games/ReversePinyinGame.vue'
 import WordQuizGame from '../components/games/WordQuizGame.vue'
-import OriginQuizGame from '../components/games/OriginQuizGame.vue'
-import ComponentsQuizGame from '../components/games/ComponentsQuizGame.vue'
-import PinyinInputGame from '../components/games/PinyinInputGame.vue'
-import MemorySequenceGame from '../components/games/MemorySequenceGame.vue'
+import FruitSliceWordGame from '../components/games/FruitSliceWordGame.vue'
+import WordSnakeGame from '../components/games/WordSnakeGame.vue'
+import CollocationMatchGame from '../components/games/CollocationMatchGame.vue'
+import RadicalCompanionGame from '../components/games/RadicalCompanionGame.vue'
 import SpeedTapGame from '../components/games/SpeedTapGame.vue'
 import TimeAttackGame from '../components/games/TimeAttackGame.vue'
 import WordScrambleGame from '../components/games/WordScrambleGame.vue'
@@ -87,13 +91,13 @@ import TypoDetectGame from '../components/games/TypoDetectGame.vue'
 import WordBomberGame from '../components/games/WordBomberGame.vue'
 import WordRunGame from '../components/games/WordRunGame.vue'
 import PoisonPinyinGame from '../components/games/PoisonPinyinGame.vue'
-import FruitSliceWordGame from '../components/games/FruitSliceWordGame.vue'
-import WordSnakeGame from '../components/games/WordSnakeGame.vue'
-import CollocationMatchGame from '../components/games/CollocationMatchGame.vue'
-import RadicalCompanionGame from '../components/games/RadicalCompanionGame.vue'
 
 // 注册表：游戏元信息的 component 字段映射到实际组件。
 const gameComponents = {
+  OriginQuizGame,
+  ComponentsQuizGame,
+  PinyinInputGame,
+  MemorySequenceGame,
   CharMatchGame,
   PinyinQuizGame,
   CharGuessGame,
@@ -104,10 +108,10 @@ const gameComponents = {
   HskQuizGame,
   ReversePinyinGame,
   WordQuizGame,
-  OriginQuizGame,
-  ComponentsQuizGame,
-  PinyinInputGame,
-  MemorySequenceGame,
+  FruitSliceWordGame,
+  WordSnakeGame,
+  CollocationMatchGame,
+  RadicalCompanionGame,
   SpeedTapGame,
   TimeAttackGame,
   WordScrambleGame,
@@ -118,10 +122,6 @@ const gameComponents = {
   WordBomberGame,
   WordRunGame,
   PoisonPinyinGame,
-  FruitSliceWordGame,
-  WordSnakeGame,
-  CollocationMatchGame,
-  RadicalCompanionGame,
 }
 
 const activeGame = ref(null)
@@ -129,7 +129,10 @@ const categoryOrder = ['生词认读', '汉字理解']
 const gameGroups = computed(() =>
   categoryOrder.map((category) => ({
     category,
-    games: games.filter((game) => game.category === category),
+    games: games
+      .filter((game) => game.category === category)
+      .slice()
+      .sort((a, b) => Number(docxGameIds.has(b.id)) - Number(docxGameIds.has(a.id))),
   })),
 )
 

@@ -8,8 +8,8 @@
         </RouterLink>
 
         <div class="nav-links">
-          <RouterLink to="/games">汉字游戏</RouterLink>
-          <RouterLink to="/">汉字视频</RouterLink>
+          <RouterLink to="/">汉字游戏</RouterLink>
+          <RouterLink to="/videos">汉字视频</RouterLink>
         </div>
       </div>
     </nav>
