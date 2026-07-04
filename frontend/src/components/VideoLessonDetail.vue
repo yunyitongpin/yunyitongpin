@@ -6,8 +6,11 @@
       </div>
 
       <div v-else class="video-placeholder">
-        <div class="play-icon">▶</div>
-        <p>这里将展示 AIGC 生成后的短视频</p>
+        <div>
+          <div class="play-icon">▶</div>
+          <p>这里将展示 AIGC 生成后的短视频</p>
+        </div>
+        <strong>{{ lesson.targetText }}</strong>
       </div>
     </div>
 
@@ -83,10 +86,11 @@ defineProps({
 <style scoped>
 .detail-panel,
 .empty-panel {
-  background: white;
-  border-radius: 22px;
+  border: 1px solid rgba(25, 52, 48, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
   padding: 28px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 22px 58px rgba(23, 33, 29, 0.1);
 }
 
 .video-box {
@@ -95,28 +99,65 @@ defineProps({
 
 .video-player video {
   width: 100%;
-  border-radius: 18px;
+  border-radius: 8px;
 }
 
 .video-placeholder {
+  position: relative;
   height: 280px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #2f5d50, #174236);
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(23, 63, 56, 0.96), rgba(140, 30, 34, 0.9)),
+    #173f38;
   color: white;
   display: grid;
   place-items: center;
   text-align: center;
 }
 
+.video-placeholder::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 34px 34px;
+  opacity: 0.24;
+}
+
+.video-placeholder > div {
+  position: relative;
+  z-index: 1;
+}
+
+.video-placeholder strong {
+  position: absolute;
+  right: 28px;
+  bottom: -16px;
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 132px;
+  font-weight: 900;
+  line-height: 1;
+}
+
 .play-icon {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 8px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.16);
   font-size: 30px;
-  margin-bottom: 12px;
+  margin: 0 auto 12px;
+}
+
+.video-placeholder p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-weight: 700;
 }
 
 .detail-header {
@@ -132,20 +173,26 @@ defineProps({
   height: 90px;
   display: grid;
   place-items: center;
-  border-radius: 20px;
-  background: #f0f7f4;
-  color: #2f5d50;
+  border: 1px solid rgba(23, 63, 56, 0.1);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f2f7f4, #ffffff);
+  color: #173f38;
   font-size: 54px;
-  font-weight: 700;
+  font-weight: 900;
+  box-shadow: inset 0 -10px 24px rgba(23, 63, 56, 0.08);
 }
 
 .detail-header h2 {
   margin: 0 0 8px;
+  color: #13251f;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.28;
 }
 
 .detail-header p {
   margin: 0;
-  color: #6b7280;
+  color: #6b756f;
 }
 
 .info-grid {
@@ -156,18 +203,22 @@ defineProps({
 }
 
 .info-box {
+  border: 1px solid rgba(25, 52, 48, 0.1);
+  border-radius: 8px;
   background: #f8fafc;
-  border-radius: 16px;
   padding: 18px;
 }
 
 .info-box h3,
 .section h3 {
   margin-top: 0;
+  color: #13251f;
+  font-weight: 900;
 }
 
 .info-box p,
 .section li {
+  color: #46554e;
   line-height: 1.8;
 }
 
@@ -175,11 +226,20 @@ defineProps({
   margin-top: 24px;
 }
 
+.section ol,
+.section ul {
+  margin-bottom: 0;
+  padding-left: 22px;
+}
+
 .prompt {
-  background: #f8fafc;
-  border-left: 4px solid #2f5d50;
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.94), rgba(247, 241, 232, 0.45)),
+    #f8fafc;
+  border-left: 4px solid #8c1e22;
   padding: 16px;
-  border-radius: 12px;
+  border-radius: 8px;
+  color: #46554e;
   line-height: 1.8;
 }
 
@@ -192,13 +252,19 @@ defineProps({
 .tag-list span {
   padding: 8px 14px;
   border-radius: 999px;
-  background: #edf2f7;
-  color: #374151;
+  background: rgba(23, 63, 56, 0.08);
+  color: #34453f;
+  font-weight: 700;
 }
 
 @media (max-width: 800px) {
   .info-grid {
     grid-template-columns: 1fr;
+  }
+
+  .detail-header {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 </style>
