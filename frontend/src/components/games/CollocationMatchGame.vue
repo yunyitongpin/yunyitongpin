@@ -60,7 +60,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { collocationTopics } from '../../data/docxGames'
+import { collocationTopics } from '../../data/addedGameData'
 import { shuffle } from '../../utils/random'
 
 const topicOptions = Object.entries(collocationTopics).map(([key, value]) => ({

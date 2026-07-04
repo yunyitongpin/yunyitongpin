@@ -51,7 +51,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { radicalCategories } from '../../data/docxGames'
+import { radicalCategories } from '../../data/addedGameData'
 import { shuffle } from '../../utils/random'
 
 const charToCat = new Map()

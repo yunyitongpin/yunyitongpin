@@ -53,7 +53,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { allVocabulary } from '../../data/docxGames'
+import { allVocabulary } from '../../data/addedGameData'
 import { distractors, sample, shuffle } from '../../utils/random'
 
 const total = 12

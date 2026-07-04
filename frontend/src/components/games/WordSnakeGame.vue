@@ -52,7 +52,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { snakeWords } from '../../data/docxGames'
+import { snakeWords } from '../../data/addedGameData'
 import { distractors, sample, shuffle } from '../../utils/random'
 
 const W = 600

@@ -61,7 +61,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { typoDistractors, typoQuestions } from '../../data/docxGames'
+import { typoDistractors, typoQuestions } from '../../data/addedGameData'
 import { distractors, shuffle } from '../../utils/random'
 
 const QUESTION_SECONDS = 10

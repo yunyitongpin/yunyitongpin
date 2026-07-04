@@ -62,7 +62,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { docxGameIds, games } from '../data/games'
+import { addedGameIds, games } from '../data/games'
 import OriginQuizGame from '../components/games/OriginQuizGame.vue'
 import ComponentsQuizGame from '../components/games/ComponentsQuizGame.vue'
 import PinyinInputGame from '../components/games/PinyinInputGame.vue'
@@ -132,7 +132,7 @@ const gameGroups = computed(() =>
     games: games
       .filter((game) => game.category === category)
       .slice()
-      .sort((a, b) => Number(docxGameIds.has(b.id)) - Number(docxGameIds.has(a.id))),
+      .sort((a, b) => Number(addedGameIds.has(b.id)) - Number(addedGameIds.has(a.id))),
   })),
 )
 

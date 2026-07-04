@@ -56,7 +56,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { runQuestions } from '../../data/docxGames'
+import { runQuestions } from '../../data/addedGameData'
 import { sample } from '../../utils/random'
 
 const score = ref(10)

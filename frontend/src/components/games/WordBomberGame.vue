@@ -39,7 +39,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { vocabularyLessons } from '../../data/docxGames'
+import { vocabularyLessons } from '../../data/addedGameData'
 import { distractors, sample, shuffle } from '../../utils/random'
 
 const W = 900

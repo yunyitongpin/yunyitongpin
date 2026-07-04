@@ -2,7 +2,7 @@
 // 新增游戏：1) 在 components/games/ 下新建组件；2) 在 GamesView 的 gameComponents 中注册；
 // 3) 在这里补充一条元信息即可（title/description 为中文，titleEn/descriptionEn 为英文）。
 // 多数“选择题”类游戏复用 QuizGame.vue，只需写一个传入取值函数的薄包装组件。
-export const docxGameIds = new Set([
+export const addedGameIds = new Set([
   'typo-detect',
   'word-bomber',
   'word-run',
